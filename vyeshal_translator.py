@@ -2,13 +2,68 @@
 import eng_to_ipa as ipa
 #import nltk as nl
 
-#VYESHAL RULES
 articles = [
     "the"
     ,"a"
     ,"an"
 ]
 
+#SUBSTITUTIONS dict
+subs = {
+    #thing: thing,
+    # two character substitutions (IPA)
+
+    #vowels
+    "æ": "i"
+    , "ɛ": "o"
+    , "ɪ": "e"
+    , "o": "aw"
+    , "i": "oo"
+    , "u": "ee"
+    , "ʊ": "a"
+    , "ɑʊ": "ow"
+    , "eɪ": "ya"
+    , "ɑ": "yaw"
+    , "ɔ": "yaw"
+    , "ʌ": "ye"
+    , "ə": "ye"
+    , "ɑɪ": "yo"
+    , "ɔɪ": "yoo"
+    , "ɚr": "al"
+
+    #consonants
+    , "s": "s"
+    , "t": "t"
+    , "n": "n"
+    , "k": "k"
+    , "d": "g"
+    , "g": "d"
+    , "m": "v"
+    , "v": "m"
+    , "f": "h"
+    , "h": "f"
+    , "p": "b"
+    , "b": "p"
+    , "l": "l"
+    , "r": "l"
+    , "w": "vw"
+    , "z": "zh"
+    , "ʃ": "ch"
+    , "ð": "sh"
+    , "θ": "sh"
+    , "tʃ": "j"
+    , "ʒ": "j"
+    , "j": "z"
+    , "dʒ": "z"
+    #special cases
+    , "ɪŋ": "eeng"
+    , "æŋ": "ang"
+    , "ɔŋ": "ong"
+    , "ʌŋ": "oong"
+    , "ɛŋ": "eng"
+}
+
+#VYESHAL RULES
 #1. omit articles like "the" "a" and "an"
 def omit_articles(sentence):
     for article in articles:
@@ -47,6 +102,14 @@ def unshit(sentence):
 #   eng*
 
 #6. replace sounds!
+def ipaify(sentence):
+    index = 0
+    for word in sentence:
+        sentence[index] = ipa.convert(word)
+
+        index = index + 1
+
+    return sentence
 
 
 def main():
@@ -74,6 +137,19 @@ def main():
         #unshit
         word_list = unshit(word_list)
         
+        #separate special cases
+        
+
+
+
+        #...
+
+        #FIRST PASS #TODO fix:
+        #ipaify
+        word_list = ipaify(word_list)
+
+
+
         #...
 
         #report translation
