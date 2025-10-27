@@ -118,41 +118,47 @@ def unipaify(sentence):
     word_index = 0
     for word in sentence:
         ri = 0 #replacement index
+        print("WORKING ON WORD: " + word)
+        work_word = word
 
-        while ri < len(word):
+        while ri < len(work_word):
             sub_perf = False
             word_beg = ""
             word_rep = ""
             word_end = ""
             #try two-character substitution
-            if ri + 1 < len(word):
+            if ri + 1 < len(work_word):
                 #enough room to try 2 letter sub
-                substr = word[ri:ri+2] #get substring (length 2)
+                substr = work_word[ri:ri+2] #get substring (length 2)
                 if substr in subs2: #check, see if there is a substitution
                     #substitution found
                     replacement = subs2[substr] #get replacement text
+                    print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
                     #perform replacement
-                    word_beg = word[:ri]
+                    word_beg = work_word[:ri]
                     word_rep = replacement
-                    word_end = word[ri+2:]
+                    word_end = work_word[ri+2:]
                     newword = word_beg + word_rep + word_end
-                    sentence[word_index] = newword
+                    print("NEWWORD: '" + newword + "'")
+                    work_word = newword
                     #increment ri
                     ri = ri + len(replacement)
                     sub_perf = True
             #otherwise, try a one-er
             if not sub_perf:
                 #no two-character substitution was performed, try a one character
-                substr = word[ri:ri+1]
+                substr = work_word[ri:ri+1]
                 if substr in subs1:
                     #substitution found
                     replacement = subs1[substr]
+                    print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
                     #perform replacement
-                    word_beg = word[:ri]
+                    word_beg = work_word[:ri]
                     word_rep = replacement
-                    word_end = word[ri+1:]
+                    word_end = work_word[ri+1:]
                     newword = word_beg + word_rep + word_end
-                    sentence[word_index] = newword
+                    print("NEWWORD: '" + newword + "'")
+                    work_word = newword
                     #increment ri
                     ri = ri + len(replacement)
                     sub_perf = True
@@ -160,6 +166,8 @@ def unipaify(sentence):
             if not sub_perf:
                 ri = ri + 1
 
+        #replace word with worked word
+        sentence[word_index] = work_word
         word_index = word_index + 1
     return sentence
 
@@ -191,6 +199,8 @@ def main():
 
         #ipaify
         word_list = ipaify(word_list)
+        print("IPA phrase:")
+        print(word_list)
 
         #unipaify & translate
         word_list = unipaify(word_list)
