@@ -8,29 +8,21 @@ articles = [
     ,"an"
 ]
 
-#SUBSTITUTIONS dict
-subs = {
-    #thing: thing,
-    # two character substitutions (IPA)
-
+#SUBSTITUTIONS dicts
+subs1 = {
+    #1-1, 1-2, 1-3
     #vowels
-    "æ": "i"
+      "æ": "i"
     , "ɛ": "o"
     , "ɪ": "e"
-    , "o": "aw"
-    , "i": "oo"
-    , "u": "ee"
+    , "o": "aw"     #1-2
+    , "i": "oo"     #1-2
+    , "u": "ee"     #1-2
     , "ʊ": "a"
-    , "ɑʊ": "ow"
-    , "eɪ": "ya"
-    , "ɑ": "yaw"
-    , "ɔ": "yaw"
-    , "ʌ": "ye"
-    , "ə": "ye"
-    , "ɑɪ": "yo"
-    , "ɔɪ": "yoo"
-    , "ɚr": "al"
-
+    , "ɑ": "yaw"    #1-3
+    , "ɔ": "yaw"    #1-3
+    , "ʌ": "ye"     #1-2
+    , "ə": "ye"     #1-2
     #consonants
     , "s": "s"
     , "t": "t"
@@ -46,21 +38,32 @@ subs = {
     , "b": "p"
     , "l": "l"
     , "r": "l"
-    , "w": "vw"
-    , "z": "zh"
-    , "ʃ": "ch"
-    , "ð": "sh"
-    , "θ": "sh"
-    , "tʃ": "j"
+    , "w": "vw"     #1-2
+    , "z": "zh"     #1-2
+    , "ʃ": "ch"     #1-2
+    , "ð": "sh"     #1-2
+    , "θ": "sh"     #1-2
     , "ʒ": "j"
     , "j": "z"
-    , "dʒ": "z"
+
+}
+subs2 = {
+    #2-1, 2-2, 2-3 2-4
+    #vowels
+      "ɑʊ": "ow"    #2-2
+    , "eɪ": "ya"    #2-2
+    , "ɑɪ": "yo"    #2-2
+    , "ɔɪ": "yoo"   #2-3
+    , "ɚr": "al"    #2-2
+    #consonants
+    , "tʃ": "j"     #2-1
+    , "dʒ": "z"     #2-1
     #special cases
-    , "ɪŋ": "eeng"
-    , "æŋ": "ang"
-    , "ɔŋ": "ong"
-    , "ʌŋ": "oong"
-    , "ɛŋ": "eng"
+    , "ɪŋ": "eeng"  #2-4
+    , "æŋ": "ang"   #2-3
+    , "ɔŋ": "ong"   #2-3
+    , "ʌŋ": "oong"  #2-4
+    , "ɛŋ": "eng"   #2-3
 }
 
 #VYESHAL RULES
