@@ -45,6 +45,8 @@ subs1 = {
     , "θ": "sh"     #1-2
     , "ʒ": "j"
     , "j": "z"
+    #also
+    , "ʤ": "z"
 
 }
 subs2 = {
@@ -114,11 +116,33 @@ def ipaify(sentence):
 
     return sentence
 
+#fix ipas fuckass stress marks
+def unstress(sentence):
+    word_index = 0
+    for word in sentence:
+        broke_word = list(word)
+        err = False
+        while not err:
+            try:
+                broke_word.remove("ˈ")
+            except:
+                err = True
+        err = False
+        while not err:
+            try:
+                broke_word.remove("ˌ")
+            except:
+                err = True
+        fixed_word = "".join(broke_word)
+        sentence[word_index] = fixed_word
+        word_index = word_index + 1
+    return sentence
+
 def unipaify(sentence):
     word_index = 0
     for word in sentence:
         ri = 0 #replacement index
-        print("WORKING ON WORD: " + word)
+        #print("WORKING ON WORD: " + word)
         work_word = word
 
         while ri < len(work_word):
@@ -133,13 +157,13 @@ def unipaify(sentence):
                 if substr in subs2: #check, see if there is a substitution
                     #substitution found
                     replacement = subs2[substr] #get replacement text
-                    print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
+                    #print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
                     #perform replacement
                     word_beg = work_word[:ri]
                     word_rep = replacement
                     word_end = work_word[ri+2:]
                     newword = word_beg + word_rep + word_end
-                    print("NEWWORD: '" + newword + "'")
+                    #print("NEWWORD: '" + newword + "'")
                     work_word = newword
                     #increment ri
                     ri = ri + len(replacement)
@@ -151,13 +175,13 @@ def unipaify(sentence):
                 if substr in subs1:
                     #substitution found
                     replacement = subs1[substr]
-                    print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
+                    #print("SUB FOUND: REPLACING '" + substr + "' WITH '" + replacement + "'")
                     #perform replacement
                     word_beg = work_word[:ri]
                     word_rep = replacement
                     word_end = work_word[ri+1:]
                     newword = word_beg + word_rep + word_end
-                    print("NEWWORD: '" + newword + "'")
+                    #print("NEWWORD: '" + newword + "'")
                     work_word = newword
                     #increment ri
                     ri = ri + len(replacement)
@@ -199,19 +223,21 @@ def main():
 
         #ipaify
         word_list = ipaify(word_list)
-        print("IPA phrase:")
-        print(word_list)
+        #print("IPA phrase:")
+        #print(word_list)
+
+        #unstress
+        word_list = unstress(word_list)
 
         #unipaify & translate
         word_list = unipaify(word_list)
 
-
-
-        #...
+        #join word list again
+        finished_sentence = " ".join(word_list)
 
         #report translation
         print("Translated phrase:")
-        print(word_list)
+        print(finished_sentence)
 
 
 
