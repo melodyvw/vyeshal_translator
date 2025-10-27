@@ -91,10 +91,10 @@ def unshit(sentence):
         index = index + 1 #increment index
     return sentence
 
-#3. difficult consonant clusters get a "ye"
+#3. difficult consonant clusters get a "ye" #TODO
 
 
-#4. difficult consonant to "ye" sound get an "o"
+#4. difficult consonant to "ye" sound get an "o" #TODO
 #   lyot -> loyot
 
 #5. special cases for:
@@ -112,6 +112,55 @@ def ipaify(sentence):
 
         index = index + 1
 
+    return sentence
+
+def unipaify(sentence):
+    word_index = 0
+    for word in sentence:
+        ri = 0 #replacement index
+
+        while ri < len(word):
+            sub_perf = False
+            word_beg = ""
+            word_rep = ""
+            word_end = ""
+            #try two-character substitution
+            if ri + 1 < len(word):
+                #enough room to try 2 letter sub
+                substr = word[ri:ri+2] #get substring (length 2)
+                if substr in subs2: #check, see if there is a substitution
+                    #substitution found
+                    replacement = subs2[substr] #get replacement text
+                    #perform replacement
+                    word_beg = word[:ri]
+                    word_rep = replacement
+                    word_end = word[ri+2:]
+                    newword = word_beg + word_rep + word_end
+                    sentence[word_index] = newword
+                    #increment ri
+                    ri = ri + len(replacement)
+                    sub_perf = True
+            #otherwise, try a one-er
+            if not sub_perf:
+                #no two-character substitution was performed, try a one character
+                substr = word[ri:ri+1]
+                if substr in subs1:
+                    #substitution found
+                    replacement = subs1[substr]
+                    #perform replacement
+                    word_beg = word[:ri]
+                    word_rep = replacement
+                    word_end = word[ri+1:]
+                    newword = word_beg + word_rep + word_end
+                    sentence[word_index] = newword
+                    #increment ri
+                    ri = ri + len(replacement)
+                    sub_perf = True
+            #else, if no sub was performed, increment ri
+            if not sub_perf:
+                ri = ri + 1
+
+        word_index = word_index + 1
     return sentence
 
 
@@ -139,17 +188,12 @@ def main():
 
         #unshit
         word_list = unshit(word_list)
-        
-        #separate special cases
-        
 
-
-
-        #...
-
-        #FIRST PASS #TODO fix:
         #ipaify
         word_list = ipaify(word_list)
+
+        #unipaify & translate
+        word_list = unipaify(word_list)
 
 
 
