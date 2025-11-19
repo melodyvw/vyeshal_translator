@@ -2,6 +2,12 @@
 #Vyeshal translator. 
 #translates english text to vyeshal
 
+#README:
+#This translator requires the package eng_to_ipa to work. 
+#To install it on your system, run:
+#   pip install eng-to-ipa
+#if that doesn't work, gods help you. 
+
 #CURRENTLY A WORK IN PROGRESS!
 #there are two major features missing:
 #   1. some consonants are difficult to pronnounce before a "ye" sound. 
@@ -142,6 +148,8 @@ def unstress(sentence):
         word_index = word_index + 1
     return sentence
 
+#this is the big function that translates the ipa tokens into
+#transliterated english. 
 def unipaify(sentence):
     word_index = 0
     for word in sentence:
