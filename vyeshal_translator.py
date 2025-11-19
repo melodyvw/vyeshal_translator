@@ -1,6 +1,16 @@
+#Melody Warfel 2025 
+#Vyeshal translator. 
+#translates english text to vyeshal
+
+#CURRENTLY A WORK IN PROGRESS!
+#there are two major features missing:
+#   1. some consonants are difficult to pronnounce before a "ye" sound. 
+#      this translator doesn't replace that with a "oye" yet. 
+#   2. some consonant clusters are difficult to pronounce, 
+#      this translator doesn't insert a "ye" between them yet. 
+
 #imports
 import eng_to_ipa as ipa
-#import nltk as nl
 
 articles = [
     "the"
@@ -94,19 +104,13 @@ def unshit(sentence):
     return sentence
 
 #3. difficult consonant clusters get a "ye" #TODO
+#   tlin -> tyelin
 
 
 #4. difficult consonant to "ye" sound get an "o" #TODO
 #   lyot -> loyot
 
-#5. special cases for:
-#   ing -> eeng
-#   ang*
-#   ong -> ong (more middle mouth)
-#   ung ("uh"ng) -> oong ("ooh"ng)
-#   eng*
-
-#6. replace sounds!
+#5. replace sounds!
 def ipaify(sentence):
     index = 0
     for word in sentence:
